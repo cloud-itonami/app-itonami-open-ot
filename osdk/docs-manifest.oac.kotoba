@@ -1,0 +1,246 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-open-ot
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.openotwasmplc.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-open-ot")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 39)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7697)
+    (:md/sha256 "5d1a1f348cae21075fa927d8e89d1e14ace255dcc6d892ec976a534de25ed723"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 4707)
+    (:md/sha256 "3e3d38d17c28e374157a37181190a95f6dc8606aacb574b10014e5c9f32252e7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "PROTOTYPE-MICROGRID.md")
+    (:md/role :doc)
+    (:md/bytes 8610)
+    (:md/sha256 "782ceeeb9e7688a270f292136e3b3e6aba3b906730f83eebdd582b470c743e0a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8276)
+    (:md/sha256 "62522120bdfccbab6d09e7f369ac12f56c0fa63463fc56a982d418fc7d9a8803"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SPEC.md")
+    (:md/role :spec)
+    (:md/bytes 28095)
+    (:md/sha256 "79618af22eb8e2c0d7f6ea355d1493c2d254c2976d80b4c4b29e7d718533b724"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "builder-sign-rs/README.md")
+    (:md/role :readme)
+    (:md/bytes 4914)
+    (:md/sha256 "d8e34083a8d920591e1c76c1af4757752c085cc4ab29c8d0b75b6a1195071d91"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "cad-spec/giemon-atama/SPEC.md")
+    (:md/role :spec)
+    (:md/bytes 7382)
+    (:md/sha256 "d5d29dde9b9147b2f6758e687bb564240bd8128be8fb0f28f2d85145cb2b6a59"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "cad-spec/giemon-mimi/SPEC.md")
+    (:md/role :spec)
+    (:md/bytes 6757)
+    (:md/sha256 "aeb9d609a8af6f42cc01239bade6a5f4654852758f617b0789aa39b7ec5e456c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "cad-spec/giemon-te/SPEC.md")
+    (:md/role :spec)
+    (:md/bytes 6992)
+    (:md/sha256 "7947fb6c758f5071a243693ed3ea7dbf3bce972d11c2ccb7cacfa2d7b1a4cd4c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "cells/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5832)
+    (:md/sha256 "1697f9f0c949bc740d2fef3a7e229ad3036a3320b7bd5c36d9dd2dccd2d866b6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "cells/anti-islanding-rocof/README.md")
+    (:md/role :readme)
+    (:md/bytes 3403)
+    (:md/sha256 "7913770f6c63304574e6e65e0d44a49becdf7bf27e00e7d1e18deb3394cfa6df"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "cells/droop-p-f/README.md")
+    (:md/role :readme)
+    (:md/bytes 1899)
+    (:md/sha256 "185615ae21b2ed72a57b8adfe73756f790d0e7e6aaa80e5d848d098a6b7168e8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "cells/pid-limited/README.md")
+    (:md/role :readme)
+    (:md/bytes 1511)
+    (:md/sha256 "6adc37ae21619561a138d63e27ef302375e3bf2555f085dcad8b45abe6e7b266"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "cells/pid-stack-100/README.md")
+    (:md/role :readme)
+    (:md/bytes 4013)
+    (:md/sha256 "57274b8778df8cb8326677094160fa869d696a080ecfcffee153bacfe0341816"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/iec-62443-3-3-sl2-mapping.md")
+    (:md/role :doc)
+    (:md/bytes 10187)
+    (:md/sha256 "78b79359560a92607751658a3602e1c9c5fce3e22efb77253a3cd9463792b220"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/llvm-version-policy.md")
+    (:md/role :doc)
+    (:md/bytes 3890)
+    (:md/sha256 "b517f351bb331d5dbff53d74888dc893694d01bee4d13e93cb5793bc0a2b76d2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/openot-bfb-rs-memory-safety.md")
+    (:md/role :doc)
+    (:md/bytes 6669)
+    (:md/sha256 "49717bdb48fee9943183d83e3426d3af68969a4bfd6b794b4795126f29d9fafa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 9039)
+    (:md/sha256 "f986d0e9fed944eb080f1497b09a857dc2b26b2f7a79d53846cfda8186b35a6c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "docs/zephyr-lts-supply-chain.md")
+    (:md/role :doc)
+    (:md/bytes 4426)
+    (:md/sha256 "2195677d0e19b0d5b04b43aaa950b3d74b3885cd2864fceeb6182732506eaebd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "nixos/atama/README.md")
+    (:md/role :readme)
+    (:md/bytes 3600)
+    (:md/sha256 "5b9d876884535a0554e524c8bc236b9255e2a7e519bd8dc77cec9534dbc7180e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "orchestrator/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2533)
+    (:md/sha256 "b19696bddf69fce3a5a9544fc3fa550447b1dd176d1e6a8662701e1f7552daaf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "orchestrator/README.md")
+    (:md/role :readme)
+    (:md/bytes 5510)
+    (:md/sha256 "14e545e739d5a6510e499c2dc875db50f0f4206c0e47d10d2fb4667fead3d9d3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "repro-build-rs/README.md")
+    (:md/role :readme)
+    (:md/bytes 2584)
+    (:md/sha256 "4f5fb0afc182ccfaf8405b01eebb48fb711b8cd97c5bc77185c4d63e8e5ff33f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "repro-build-rs/repro-build-report.md")
+    (:md/role :doc)
+    (:md/bytes 1371)
+    (:md/sha256 "1febf3cb2b70938b8444532bab0219b61d2ed8ff343a2b7235e58c63c2edbc03"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "risk1/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1365)
+    (:md/sha256 "f0a56466ac6eed13e4f622bdeb098393dd2174aad4886121c751c9bfdd0d5004"))
+
+  (instance :gov/DocumentationArtifact :md/doc-26
+    (:md/path "risk1/gate-a-anti-islanding-report.md")
+    (:md/role :doc)
+    (:md/bytes 1348)
+    (:md/sha256 "eb26dd54294d43c08cee9922aaa238671879dfff52ea8bd9c1a2a0863727dfb2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-27
+    (:md/path "risk1/gate-a-black-start-report.md")
+    (:md/role :doc)
+    (:md/bytes 1334)
+    (:md/sha256 "3373b5cf75fac3383a7768f537fab86d5edfac8836deb5bbc2925d192418dd59"))
+
+  (instance :gov/DocumentationArtifact :md/doc-28
+    (:md/path "risk1/gate-a-droop-report.md")
+    (:md/role :doc)
+    (:md/bytes 1324)
+    (:md/sha256 "f8045bf84019c473fa89c689902194c87ea8e813b3cf9435816f43ece3ca0f7c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-29
+    (:md/path "risk1/gate-a-ltc-tap-report.md")
+    (:md/role :doc)
+    (:md/bytes 1325)
+    (:md/sha256 "0cd53cfc272a37bd404587ac851dfcbe6c4e8f92ce3327bd3f47764e4ae01892"))
+
+  (instance :gov/DocumentationArtifact :md/doc-30
+    (:md/path "risk1/gate-a-mppt-report.md")
+    (:md/role :doc)
+    (:md/bytes 1344)
+    (:md/sha256 "75d11f343df46f4d7e71e515525ad4d8cfe53fdc3e95913dd97e67fc1faa8f89"))
+
+  (instance :gov/DocumentationArtifact :md/doc-31
+    (:md/path "risk1/gate-a-report.md")
+    (:md/role :doc)
+    (:md/bytes 1329)
+    (:md/sha256 "e07a05126707636aa32775cf2a141fd81fa4aa74eb49508ef3c9278fedd4d65f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-32
+    (:md/path "risk1/gate-a-rig/README.md")
+    (:md/role :readme)
+    (:md/bytes 3478)
+    (:md/sha256 "d5b66bb47d31680d29da2f06c97ad1dd3734b929d1191e59e02dad8921d398d0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-33
+    (:md/path "risk1/gate-a-soc-kalman-report.md")
+    (:md/role :doc)
+    (:md/bytes 1327)
+    (:md/sha256 "df52eb23a94134d353553dff0db7e2f24b2b0727d226a2806d7cc5c7e17cc730"))
+
+  (instance :gov/DocumentationArtifact :md/doc-34
+    (:md/path "risk1/gate-a-stack100-report.md")
+    (:md/role :doc)
+    (:md/bytes 1347)
+    (:md/sha256 "8e6f7d98400f5af52fd2b13d58db709091b2972077d6133c90e857a8d213c53e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-35
+    (:md/path "risk1/gate-a-vv-curve-report.md")
+    (:md/role :doc)
+    (:md/bytes 1320)
+    (:md/sha256 "70246e1d14597d3a17b73752c5847d70cc3066e5703ddab88dfae23118d61e00"))
+
+  (instance :gov/DocumentationArtifact :md/doc-36
+    (:md/path "risk1/gate-b-report.md")
+    (:md/role :doc)
+    (:md/bytes 2540)
+    (:md/sha256 "b963a6c3f258dd56df984861a60393000037bba99e6808ee4fd320547d495f1e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-37
+    (:md/path "risk1/gate-b-rig/README.md")
+    (:md/role :readme)
+    (:md/bytes 3993)
+    (:md/sha256 "c2535dde1727b24306cd15ee17c19a54e81082f8fc2c96305f73c3370c951957"))
+
+  (instance :gov/DocumentationArtifact :md/doc-38
+    (:md/path "risk1/gate-c-estimate/README.md")
+    (:md/role :readme)
+    (:md/bytes 816)
+    (:md/sha256 "7f30e6f6b3390fe64f378e0c90eab1a1f53b134f41489a53233b684f561c6afa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-39
+    (:md/path "risk1/gate-c-estimate/gate-c-report.md")
+    (:md/role :doc)
+    (:md/bytes 13953)
+    (:md/sha256 "00650f37f571655dba761193c922a092420dcd3fd6c3f8169427e8e9da137ad1"))
+
+)

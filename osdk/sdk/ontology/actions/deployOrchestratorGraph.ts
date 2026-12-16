@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace deployGraphToTopology {
+export namespace deployOrchestratorGraph {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cellId: {
       displayName: 'CellId';
       multiplicity: false;
@@ -34,6 +40,12 @@ export namespace deployGraphToTopology {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entryPoint: {
+      displayName: 'EntryPoint';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,16 +83,28 @@ export namespace deployGraphToTopology {
       nullable: true;
       type: 'string';
     };
-    orchestrationEngine: {
-      displayName: 'OrchestrationEngine';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    orchestratorType: {
+      displayName: 'OrchestratorType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     superStepIntervalMs: {
       displayName: 'SuperStepIntervalMs';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     updatedAt: {
@@ -98,9 +122,11 @@ export namespace deployGraphToTopology {
   };
 
   /**
-   * Deploy the orchestrator graph onto the specified microgrid topology and record the deployment timestamp.
+   * Deploy a LangGraph or Pregel orchestration graph, wiring its constituent cells and setting the super-step interval.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cellId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -108,6 +134,8 @@ export namespace deployGraphToTopology {
     readonly displayName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entryPoint: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -121,9 +149,13 @@ export namespace deployGraphToTopology {
 
     readonly moduleId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orchestrationEngine: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly superStepIntervalMs: ActionParam.PrimitiveType<'integer'>;
+    readonly orchestratorType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly superStepIntervalMs?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +165,74 @@ export namespace deployGraphToTopology {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deploy the orchestrator graph onto the specified microgrid topology and record the deployment timestamp.
+     * Deploy a LangGraph or Pregel orchestration graph, wiring its constituent cells and setting the super-step interval.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: deployGraphToTopology.Params,
+      args: deployOrchestratorGraph.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<deployGraphToTopology.Params>,
+      args: ReadonlyArray<deployOrchestratorGraph.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Deploy the orchestrator graph onto the specified microgrid topology and record the deployment timestamp.
+ * Deploy a LangGraph or Pregel orchestration graph, wiring its constituent cells and setting the super-step interval.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [cellId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entryPoint
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} graphId
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} [moduleId]
- * @param {ActionParam.PrimitiveType<"string">} orchestrationEngine
- * @param {ActionParam.PrimitiveType<"integer">} superStepIntervalMs
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} orchestratorType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [superStepIntervalMs]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface deployGraphToTopology extends ActionDefinition<deployGraphToTopology.Signatures> {
+export interface deployOrchestratorGraph extends ActionDefinition<deployOrchestratorGraph.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'deployGraphToTopology';
-    description: 'Deploy the orchestrator graph onto the specified microgrid topology and record the deployment timestamp.';
-    displayName: 'Deploy Graph to Topology';
+    apiName: 'deployOrchestratorGraph';
+    description: 'Deploy a LangGraph or Pregel orchestration graph, wiring its constituent cells and setting the super-step interval.';
+    displayName: 'Deploy Orchestrator Graph';
     modifiedEntities: {
       OrchestratorGraph: {
         created: true;
         modified: false;
       };
     };
-    parameters: deployGraphToTopology.ParamsDefinition;
-    rid: 'ri.action.deploy-graph-to-topology';
+    parameters: deployOrchestratorGraph.ParamsDefinition;
+    rid: 'ri.action.deploy-orchestrator-graph';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'deploy-graph-to-topology';
+    unsanitizedApiName: 'deploy-orchestrator-graph';
 
-    signatures: deployGraphToTopology.Signatures;
+    signatures: deployOrchestratorGraph.Signatures;
   };
-  apiName: 'deployGraphToTopology';
+  apiName: 'deployOrchestratorGraph';
   type: 'action';
-  unsanitizedApiName: 'deploy-graph-to-topology';
+  unsanitizedApiName: 'deploy-orchestrator-graph';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const deployGraphToTopology: deployGraphToTopology = {
-  apiName: 'deployGraphToTopology',
+export const deployOrchestratorGraph: deployOrchestratorGraph = {
+  apiName: 'deployOrchestratorGraph',
   type: 'action',
-  unsanitizedApiName: 'deploy-graph-to-topology',
+  unsanitizedApiName: 'deploy-orchestrator-graph',
   osdkMetadata: $osdkMetadata,
 };

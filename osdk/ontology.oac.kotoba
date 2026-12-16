@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-open-ot")
   (:iri-base "https://itonami.cloud/ns/open-ot-wasm-plc#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :open-ot-wasm-plc/FunctionBlockCell
     (:extends [:kotoba/Resource])
-    (:implements [:open-ot-wasm-plc/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :open-ot-wasm-plc/cellId)
-    (:required [:open-ot-wasm-plc/cellId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/wasmTarget :open-ot-wasm-plc/runtimeTier :open-ot-wasm-plc/hasManifest :open-ot-wasm-plc/lastBuildTimestamp :open-ot-wasm-plc/mappingId])
-    (:invariant "cell.hasManifest == true AND cell.lastBuildTimestamp != null")
-    (:meaning "Enforces that a FunctionBlockCell cannot be deployed until its WASM compilation succeeds and its manifest is valid."))
+    (:required [:open-ot-wasm-plc/cellId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/wasmTarget :open-ot-wasm-plc/manifestPath :open-ot-wasm-plc/sourcePath :open-ot-wasm-plc/isSafetyRated :open-ot-wasm-plc/lastBuildTimestamp :open-ot-wasm-plc/profileId])
+    (:invariant "A cell with isSafetyRated=true must not be assigned to any graph unless the graph's orchestratorType is in an approved safety-certified set.")
+    (:meaning "Governs whether a FunctionBlockCell may be admitted into an OrchestratorGraph based on safety rating and validation digest."))
 
   (class :open-ot-wasm-plc/OrchestratorGraph
     (:extends [:kotoba/Resource])
-    (:implements [:open-ot-wasm-plc/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :open-ot-wasm-plc/graphId)
-    (:required [:open-ot-wasm-plc/graphId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/orchestrationEngine :open-ot-wasm-plc/superStepIntervalMs :open-ot-wasm-plc/isActive :open-ot-wasm-plc/lastDeployedTimestamp :open-ot-wasm-plc/cellId :open-ot-wasm-plc/moduleId])
-    (:invariant "topology.pvCapacityKw >= graph.requiredPvCapacity AND topology.bessCapacityKwh >= graph.requiredBessCapacity")
-    (:meaning "Ensures an OrchestratorGraph is only deployed to a MicrogridTopology whose capacity can accommodate the graph's control loop requirements."))
+    (:required [:open-ot-wasm-plc/graphId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/orchestratorType :open-ot-wasm-plc/entryPoint :open-ot-wasm-plc/superStepIntervalMs :open-ot-wasm-plc/isActive :open-ot-wasm-plc/lastDeployedTimestamp :open-ot-wasm-plc/cellId :open-ot-wasm-plc/moduleId])
+    (:invariant "egressPermitted must be false when the target NixosModule.serviceType is in the restricted-egress set (zenohd, opcua-fx-bridge).")
+    (:meaning "Enforces Green-Cross ADR-2608130100 egress posture by validating that ControlLoopProfile.egressPermitted is consistent with the deployment e"))
 
-  (class :open-ot-wasm-plc/MicrogridTopology
+  (class :open-ot-wasm-plc/MicrogridAsset
     (:extends [:kotoba/Resource])
-    (:implements [:open-ot-wasm-plc/DomainGovernedArtifact])
-    (:primary-key :open-ot-wasm-plc/topologyId)
-    (:required [:open-ot-wasm-plc/topologyId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/pvCapacityKw :open-ot-wasm-plc/bessCapacityKwh :open-ot-wasm-plc/isIslandingCapable :open-ot-wasm-plc/gridTieVoltageKv :open-ot-wasm-plc/graphId :open-ot-wasm-plc/specId])
-    (:invariant "forall dep in module.dependsOnModules: dep.isEnabled == true")
-    (:meaning "Validates that all NixOS module dependencies are satisfied before enabling a module."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :open-ot-wasm-plc/assetId)
+    (:required [:open-ot-wasm-plc/assetId :open-ot-wasm-plc/assetType :open-ot-wasm-plc/ratedCapacityKw :open-ot-wasm-plc/ratedVoltageV :open-ot-wasm-plc/isIslandingCapable :open-ot-wasm-plc/commissionedTimestamp :open-ot-wasm-plc/operationalStatus :open-ot-wasm-plc/graphId :open-ot-wasm-plc/specId])
+    (:invariant "For every cell in a graph, cell.cycleTimeMs must be less than or equal to graph.superStepIntervalMs.")
+    (:meaning "Ensures that all FunctionBlockCells assigned to an OrchestratorGraph share a compatible cycle time with the graph's superStepIntervalMs."))
 
-  (class :open-ot-wasm-plc/NixosModule
+  (class :open-ot-wasm-plc/ControlLoopProfile
     (:extends [:kotoba/Resource])
-    (:implements [:open-ot-wasm-plc/DomainGovernedArtifact])
-    (:primary-key :open-ot-wasm-plc/moduleId)
-    (:required [:open-ot-wasm-plc/moduleId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/serviceType :open-ot-wasm-plc/isEnabled :open-ot-wasm-plc/dependsOnModules :open-ot-wasm-plc/lastEvaluatedTimestamp])
-    (:invariant "forall cell in graph.composedCells: exists mapping in cell.coveringMappings where mapping.isCompliant == true")
-    (:meaning "Prevents deployment of any OrchestratorGraph containing cells not covered by a compliant SecurityMapping."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :open-ot-wasm-plc/profileId)
+    (:required [:open-ot-wasm-plc/profileId :open-ot-wasm-plc/controlObjective :open-ot-wasm-plc/kp :open-ot-wasm-plc/ki :open-ot-wasm-plc/kd :open-ot-wasm-plc/sampleTimeMs])
+    (:invariant "A graph-to-asset link may only be created when MicrogridAsset.operationalStatus equals 'online'.")
+    (:meaning "Prevents a MicrogridAsset from being controlled by an OrchestratorGraph until the asset is commissioned and its operationalStatus is online."))
 
   (class :open-ot-wasm-plc/CadSpec
     (:extends [:kotoba/Resource])
-    (:implements [:open-ot-wasm-plc/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :open-ot-wasm-plc/specId)
-    (:required [:open-ot-wasm-plc/specId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/specVersion :open-ot-wasm-plc/isApproved :open-ot-wasm-plc/componentCount :open-ot-wasm-plc/lastReviewedTimestamp])
-    (:invariant "topology.definingSpec.isApproved == true")
-    (:meaning "Guards that a CadSpec must be approved before any MicrogridTopology referencing it can be activated."))
+    (:required [:open-ot-wasm-plc/specId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/specPath :open-ot-wasm-plc/revision :open-ot-wasm-plc/isApproved :open-ot-wasm-plc/lastReviewedTimestamp])
+    (:invariant "Once CadSpec.isApproved is true, the specPath and revision fields become immutable.")
+    (:meaning "Prevents modification of a CadSpec once it has been approved, ensuring traceability between physical layout and deployed control logic."))
 
-  (class :open-ot-wasm-plc/SecurityMapping
+  (class :open-ot-wasm-plc/NixosModule
     (:extends [:kotoba/Resource])
-    (:implements [:open-ot-wasm-plc/DomainGovernedArtifact])
-    (:primary-key :open-ot-wasm-plc/mappingId)
-    (:required [:open-ot-wasm-plc/mappingId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/securityLevel :open-ot-wasm-plc/isCompliant :open-ot-wasm-plc/coveredCellCount :open-ot-wasm-plc/lastAuditTimestamp])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :open-ot-wasm-plc/moduleId)
+    (:required [:open-ot-wasm-plc/moduleId :open-ot-wasm-plc/displayName :open-ot-wasm-plc/modulePath :open-ot-wasm-plc/serviceType :open-ot-wasm-plc/isEnabled :open-ot-wasm-plc/lastModifiedTimestamp])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An IEC 62443-3-3 Security Level 2 mapping document linking control cells and orchestrator graphs to security requirements."))
+    (:meaning "A NixOS module within the atama configuration that provisions a runtime service (e.g., zenohd, wasmtime-sidecar, opcua-fx-bridge, langgraph-service)."))
 
-  (relation :open-ot-wasm-plc/cellComposedInGraph
+  (relation :open-ot-wasm-plc/cellAssignedToGraph
     (:from :open-ot-wasm-plc/FunctionBlockCell)
     (:to :open-ot-wasm-plc/OrchestratorGraph)
     (:foreign-key :open-ot-wasm-plc/cellId))
 
-  (relation :open-ot-wasm-plc/graphDeployedOnTopology
+  (relation :open-ot-wasm-plc/graphControlsAsset
     (:from :open-ot-wasm-plc/OrchestratorGraph)
-    (:to :open-ot-wasm-plc/MicrogridTopology)
+    (:to :open-ot-wasm-plc/MicrogridAsset)
     (:foreign-key :open-ot-wasm-plc/graphId))
 
-  (relation :open-ot-wasm-plc/moduleHostsGraph
+  (relation :open-ot-wasm-plc/profileTunesCell
+    (:from :open-ot-wasm-plc/ControlLoopProfile)
+    (:to :open-ot-wasm-plc/FunctionBlockCell)
+    (:foreign-key :open-ot-wasm-plc/profileId))
+
+  (relation :open-ot-wasm-plc/specCoversAsset
+    (:from :open-ot-wasm-plc/CadSpec)
+    (:to :open-ot-wasm-plc/MicrogridAsset)
+    (:foreign-key :open-ot-wasm-plc/specId))
+
+  (relation :open-ot-wasm-plc/moduleDeploysGraph
     (:from :open-ot-wasm-plc/NixosModule)
     (:to :open-ot-wasm-plc/OrchestratorGraph)
     (:foreign-key :open-ot-wasm-plc/moduleId))
 
-  (relation :open-ot-wasm-plc/specDefinesTopology
-    (:from :open-ot-wasm-plc/CadSpec)
-    (:to :open-ot-wasm-plc/MicrogridTopology)
-    (:foreign-key :open-ot-wasm-plc/specId))
+  (cross-relation :open-ot-wasm-plc/openOtWasmPlcToRepositoryAnchor
+    (:from :open-ot-wasm-plc/FunctionBlockCell)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :open-ot-wasm-plc/repositoryAnchorId))
 
-  (relation :open-ot-wasm-plc/mappingCoversCell
-    (:from :open-ot-wasm-plc/SecurityMapping)
-    (:to :open-ot-wasm-plc/FunctionBlockCell)
-    (:foreign-key :open-ot-wasm-plc/mappingId))
+  (cross-relation :open-ot-wasm-plc/openOtWasmPlcToCanonicalParent
+    (:from :open-ot-wasm-plc/FunctionBlockCell)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :open-ot-wasm-plc/canonicalTargetId))
 
-  (action :open-ot-wasm-plc/compile-cell-to-wasm
+  (action :open-ot-wasm-plc/register-function-block-cell
     (:target :open-ot-wasm-plc/FunctionBlockCell)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger a WASM compilation of the function block cell targeting wasm32-wasi and update the build timestamp."))
+    (:meaning "Register a new WASM-compiled function block cell into the ontology with its manifest, source path, and cycle time constraints."))
 
-  (action :open-ot-wasm-plc/deploy-graph-to-topology
+  (action :open-ot-wasm-plc/deploy-orchestrator-graph
     (:target :open-ot-wasm-plc/OrchestratorGraph)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Deploy the orchestrator graph onto the specified microgrid topology and record the deployment timestamp."))
+    (:meaning "Deploy a LangGraph or Pregel orchestration graph, wiring its constituent cells and setting the super-step interval."))
+
+  (action :open-ot-wasm-plc/commission-microgrid-asset
+    (:target :open-ot-wasm-plc/MicrogridAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commission a new microgrid asset with rated capacity, voltage, and islanding capability, setting operational status to online."))
+
+  (action :open-ot-wasm-plc/tune-control-loop-profile
+    (:target :open-ot-wasm-plc/ControlLoopProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update PID gains, sample time, and validation digest for a control loop profile, enforcing egress posture checks."))
+
+  (action :open-ot-wasm-plc/approve-cad-specification
+    (:target :open-ot-wasm-plc/CadSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a CAD specification as approved after review, recording the review timestamp."))
 
   (action :open-ot-wasm-plc/enable-nixos-module
     (:target :open-ot-wasm-plc/NixosModule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enable the NixOS module in the atama configuration and trigger a Nix evaluation."))
-
-  (action :open-ot-wasm-plc/approve-cad-spec
-    (:target :open-ot-wasm-plc/CadSpec)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark the CAD specification as approved after review and record the review timestamp."))
-
-  (action :open-ot-wasm-plc/run-security-audit
-    (:target :open-ot-wasm-plc/SecurityMapping)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Execute an IEC 62443-3-3 SL2 security audit against the mapped cells and update compliance status."))
+    (:meaning "Enable or disable a NixOS runtime service module within the atama configuration."))
 
 )

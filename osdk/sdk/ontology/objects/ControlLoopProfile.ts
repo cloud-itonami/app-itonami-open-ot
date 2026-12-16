@@ -15,44 +15,47 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SecurityMapping {
+export namespace ControlLoopProfile {
   export type PropertyKeys =
-    | 'coveredCellCount'
+    | 'canonicalTargetId'
+    | 'controlObjective'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'lastAuditTimestamp'
-    | 'mappingId'
-    | 'securityLevel'
+    | 'kd'
+    | 'ki'
+    | 'kp'
+    | 'ontologyVerificationState'
+    | 'profileId'
+    | 'repositoryAnchorId'
+    | 'sampleTimeMs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredCells: FunctionBlockCell.ObjectSet;
+    readonly tunedCells: FunctionBlockCell.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoveredCellCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coveredCellCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ControlObjective'
+     */
+    readonly controlObjective: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +77,45 @@ export namespace SecurityMapping {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'Kd'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly kd: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditTimestamp'
+     *   display name: 'Ki'
      */
-    readonly lastAuditTimestamp: $PropType['timestamp'] | undefined;
+    readonly ki: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MappingId'
+     *   display name: 'Kp'
      */
-    readonly mappingId: $PropType['string'];
+    readonly kp: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SecurityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly securityLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProfileId'
+     */
+    readonly profileId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SampleTimeMs'
+     */
+    readonly sampleTimeMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +131,35 @@ export namespace SecurityMapping {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SecurityMapping, SecurityMapping.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ControlLoopProfile, ControlLoopProfile.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SecurityMapping.Props = keyof SecurityMapping.Props,
-  > = $Osdk.Instance<SecurityMapping, OPTIONS, K>;
+    K extends keyof ControlLoopProfile.Props = keyof ControlLoopProfile.Props,
+  > = $Osdk.Instance<ControlLoopProfile, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SecurityMapping.Props = keyof SecurityMapping.Props,
+    K extends keyof ControlLoopProfile.Props = keyof ControlLoopProfile.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SecurityMapping extends $ObjectTypeDefinition {
+export interface ControlLoopProfile extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SecurityMapping';
-  primaryKeyApiName: 'mappingId';
+  apiName: 'ControlLoopProfile';
+  primaryKeyApiName: 'profileId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SecurityMapping.ObjectSet;
-    props: SecurityMapping.Props;
-    linksType: SecurityMapping.Links;
-    strictProps: SecurityMapping.StrictProps;
-    requiredProps: 'mappingId';
-    apiName: 'SecurityMapping';
-    description: 'An IEC 62443-3-3 Security Level 2 mapping document linking control cells and orchestrator graphs to security requirements.';
-    displayName: 'Security Mapping';
+    objectSet: ControlLoopProfile.ObjectSet;
+    props: ControlLoopProfile.Props;
+    linksType: ControlLoopProfile.Links;
+    strictProps: ControlLoopProfile.StrictProps;
+    requiredProps: 'profileId';
+    apiName: 'ControlLoopProfile';
+    description: 'A tuning and configuration profile that binds FunctionBlockCells to MicrogridAssets for a specific control objective (e.g., droop P-F, MPPT perturb-observe, anti-islanding ROCOF).';
+    displayName: 'Control Loop Profile';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +167,36 @@ export interface SecurityMapping extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredCells: $ObjectMetadata.Link<FunctionBlockCell, true>;
+      tunedCells: $ObjectMetadata.Link<FunctionBlockCell, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'mappingId';
+    primaryKeyApiName: 'profileId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoveredCellCount'
+       *   display name: 'CanonicalTargetId'
        */
-      coveredCellCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ControlObjective'
+       */
+      controlObjective: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +218,45 @@ export interface SecurityMapping extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'Kd'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kd: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditTimestamp'
+       *   display name: 'Ki'
        */
-      lastAuditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ki: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MappingId'
+       *   display name: 'Kp'
        */
-      mappingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      kp: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SecurityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      securityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProfileId'
+       */
+      profileId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SampleTimeMs'
+       */
+      sampleTimeMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +270,21 @@ export interface SecurityMapping extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SecurityMapping';
+    rid: 'ri.ControlLoopProfile';
     status: 'ACTIVE';
-    titleProperty: 'mappingId';
+    titleProperty: 'profileId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SecurityMapping = {
+export const ControlLoopProfile = {
   type: 'object',
-  apiName: 'SecurityMapping',
+  apiName: 'ControlLoopProfile',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'mappingId',
+  primaryKeyApiName: 'profileId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SecurityMapping',
+    rid: 'ri.ControlLoopProfile',
   },
-} satisfies SecurityMapping & { internalDoNotUseMetadata: { rid: string } } as SecurityMapping;
+} satisfies ControlLoopProfile & { internalDoNotUseMetadata: { rid: string } } as ControlLoopProfile;

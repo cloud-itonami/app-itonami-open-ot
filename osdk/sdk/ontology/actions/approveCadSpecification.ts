@@ -8,14 +8,14 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace runSecurityAudit {
+export namespace approveCadSpecification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coveredCellCount: {
-      displayName: 'CoveredCellCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,29 +47,47 @@ export namespace runSecurityAudit {
       nullable: false;
       type: 'string';
     };
-    isCompliant: {
-      displayName: 'IsCompliant';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastAuditTimestamp: {
-      displayName: 'LastAuditTimestamp';
+    lastReviewedTimestamp: {
+      displayName: 'LastReviewedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    mappingId: {
-      displayName: 'MappingId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revision: {
+      displayName: 'Revision';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    securityLevel: {
-      displayName: 'SecurityLevel';
+    specId: {
+      displayName: 'SpecId';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    specPath: {
+      displayName: 'SpecPath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,10 @@ export namespace runSecurityAudit {
   };
 
   /**
-   * Execute an IEC 62443-3-3 SL2 security audit against the mapped cells and update compliance status.
+   * Mark a CAD specification as approved after review, recording the review timestamp.
    */
   export interface Params {
-    readonly coveredCellCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace runSecurityAudit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompliant: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastAuditTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastReviewedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly mappingId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly securityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revision: ActionParam.PrimitiveType<'string'>;
+
+    readonly specId: ActionParam.PrimitiveType<'string'>;
+
+    readonly specPath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace runSecurityAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute an IEC 62443-3-3 SL2 security audit against the mapped cells and update compliance status.
+     * Mark a CAD specification as approved after review, recording the review timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: runSecurityAudit.Params,
+      args: approveCadSpecification.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<runSecurityAudit.Params>,
+      args: ReadonlyArray<approveCadSpecification.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Execute an IEC 62443-3-3 SL2 security audit against the mapped cells and update compliance status.
+ * Mark a CAD specification as approved after review, recording the review timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [coveredCellCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCompliant
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAuditTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} mappingId
- * @param {ActionParam.PrimitiveType<"integer">} securityLevel
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} revision
+ * @param {ActionParam.PrimitiveType<"string">} specId
+ * @param {ActionParam.PrimitiveType<"string">} specPath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface runSecurityAudit extends ActionDefinition<runSecurityAudit.Signatures> {
+export interface approveCadSpecification extends ActionDefinition<approveCadSpecification.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'runSecurityAudit';
-    description: 'Execute an IEC 62443-3-3 SL2 security audit against the mapped cells and update compliance status.';
-    displayName: 'Run Security Audit';
+    apiName: 'approveCadSpecification';
+    description: 'Mark a CAD specification as approved after review, recording the review timestamp.';
+    displayName: 'Approve CAD Specification';
     modifiedEntities: {
-      SecurityMapping: {
+      CadSpec: {
         created: true;
         modified: false;
       };
     };
-    parameters: runSecurityAudit.ParamsDefinition;
-    rid: 'ri.action.run-security-audit';
+    parameters: approveCadSpecification.ParamsDefinition;
+    rid: 'ri.action.approve-cad-specification';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'run-security-audit';
+    unsanitizedApiName: 'approve-cad-specification';
 
-    signatures: runSecurityAudit.Signatures;
+    signatures: approveCadSpecification.Signatures;
   };
-  apiName: 'runSecurityAudit';
+  apiName: 'approveCadSpecification';
   type: 'action';
-  unsanitizedApiName: 'run-security-audit';
+  unsanitizedApiName: 'approve-cad-specification';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const runSecurityAudit: runSecurityAudit = {
-  apiName: 'runSecurityAudit',
+export const approveCadSpecification: approveCadSpecification = {
+  apiName: 'approveCadSpecification',
   type: 'action',
-  unsanitizedApiName: 'run-security-audit',
+  unsanitizedApiName: 'approve-cad-specification',
   osdkMetadata: $osdkMetadata,
 };

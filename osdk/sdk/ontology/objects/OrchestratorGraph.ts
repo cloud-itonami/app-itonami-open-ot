@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FunctionBlockCell } from './FunctionBlockCell.js';
-import type { MicrogridTopology } from './MicrogridTopology.js';
+import type { MicrogridAsset } from './MicrogridAsset.js';
 import type { NixosModule } from './NixosModule.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,28 +19,38 @@ import type {
 
 export namespace OrchestratorGraph {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cellId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
+    | 'entryPoint'
     | 'executionMode'
     | 'governanceStatus'
     | 'graphId'
     | 'isActive'
     | 'lastDeployedTimestamp'
     | 'moduleId'
-    | 'orchestrationEngine'
+    | 'ontologyVerificationState'
+    | 'orchestratorType'
+    | 'repositoryAnchorId'
     | 'superStepIntervalMs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingGraph: $SingleLinkAccessor<FunctionBlockCell>;
-    readonly deployedGraphs: MicrogridTopology.ObjectSet;
-    readonly hostingModule: $SingleLinkAccessor<NixosModule>;
+    readonly assignedGraphs: $SingleLinkAccessor<FunctionBlockCell>;
+    readonly controlledAssets: MicrogridAsset.ObjectSet;
+    readonly deployingModules: $SingleLinkAccessor<NixosModule>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +75,12 @@ export namespace OrchestratorGraph {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntryPoint'
+     */
+    readonly entryPoint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +120,21 @@ export namespace OrchestratorGraph {
     /**
      *   property status: active
      *
-     *   display name: 'OrchestrationEngine'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orchestrationEngine: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrchestratorType'
+     */
+    readonly orchestratorType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -155,7 +183,7 @@ export interface OrchestratorGraph extends $ObjectTypeDefinition {
     strictProps: OrchestratorGraph.StrictProps;
     requiredProps: 'graphId';
     apiName: 'OrchestratorGraph';
-    description: 'A LangGraph or Pregel orchestration graph that composes multiple function block cells into a control workflow.';
+    description: 'A LangGraph or Pregel orchestration graph that wires multiple FunctionBlockCells into a control loop (e.g., microgrid_bess_langgraph, microgrid_islanding_blackstart_langgraph).';
     displayName: 'Orchestrator Graph';
     icon: {
       type: 'blueprint';
@@ -164,20 +192,26 @@ export interface OrchestratorGraph extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingGraph: $ObjectMetadata.Link<FunctionBlockCell, false>;
-      deployedGraphs: $ObjectMetadata.Link<MicrogridTopology, true>;
-      hostingModule: $ObjectMetadata.Link<NixosModule, false>;
+      assignedGraphs: $ObjectMetadata.Link<FunctionBlockCell, false>;
+      controlledAssets: $ObjectMetadata.Link<MicrogridAsset, true>;
+      deployingModules: $ObjectMetadata.Link<NixosModule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'graphId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +236,12 @@ export interface OrchestratorGraph extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntryPoint'
+       */
+      entryPoint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,9 +281,21 @@ export interface OrchestratorGraph extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrchestrationEngine'
+       *   display name: 'OntologyVerificationState'
        */
-      orchestrationEngine: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrchestratorType'
+       */
+      orchestratorType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

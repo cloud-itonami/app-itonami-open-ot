@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace compileCellToWasm {
+export namespace registerFunctionBlockCell {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     cellId: {
       displayName: 'CellId';
       multiplicity: false;
@@ -47,8 +53,8 @@ export namespace compileCellToWasm {
       nullable: false;
       type: 'string';
     };
-    hasManifest: {
-      displayName: 'HasManifest';
+    isSafetyRated: {
+      displayName: 'IsSafetyRated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -59,16 +65,34 @@ export namespace compileCellToWasm {
       nullable: true;
       type: 'timestamp';
     };
-    mappingId: {
-      displayName: 'MappingId';
+    manifestPath: {
+      displayName: 'ManifestPath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    runtimeTier: {
-      displayName: 'RuntimeTier';
+    profileId: {
+      displayName: 'ProfileId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourcePath: {
+      displayName: 'SourcePath';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +116,11 @@ export namespace compileCellToWasm {
   };
 
   /**
-   * Trigger a WASM compilation of the function block cell targeting wasm32-wasi and update the build timestamp.
+   * Register a new WASM-compiled function block cell into the ontology with its manifest, source path, and cycle time constraints.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly cellId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -107,13 +133,19 @@ export namespace compileCellToWasm {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasManifest?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSafetyRated?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly lastBuildTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly mappingId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly manifestPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly runtimeTier: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly profileId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourcePath?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +157,73 @@ export namespace compileCellToWasm {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a WASM compilation of the function block cell targeting wasm32-wasi and update the build timestamp.
+     * Register a new WASM-compiled function block cell into the ontology with its manifest, source path, and cycle time constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: compileCellToWasm.Params,
+      args: registerFunctionBlockCell.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<compileCellToWasm.Params>,
+      args: ReadonlyArray<registerFunctionBlockCell.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Trigger a WASM compilation of the function block cell targeting wasm32-wasi and update the build timestamp.
+ * Register a new WASM-compiled function block cell into the ontology with its manifest, source path, and cycle time constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cellId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasManifest]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSafetyRated]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastBuildTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} [mappingId]
- * @param {ActionParam.PrimitiveType<"string">} runtimeTier
+ * @param {ActionParam.PrimitiveType<"string">} manifestPath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [profileId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourcePath]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} wasmTarget
  */
-export interface compileCellToWasm extends ActionDefinition<compileCellToWasm.Signatures> {
+export interface registerFunctionBlockCell extends ActionDefinition<registerFunctionBlockCell.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'compileCellToWasm';
-    description: 'Trigger a WASM compilation of the function block cell targeting wasm32-wasi and update the build timestamp.';
-    displayName: 'Compile Cell to WASM';
+    apiName: 'registerFunctionBlockCell';
+    description: 'Register a new WASM-compiled function block cell into the ontology with its manifest, source path, and cycle time constraints.';
+    displayName: 'Register Function Block Cell';
     modifiedEntities: {
       FunctionBlockCell: {
         created: true;
         modified: false;
       };
     };
-    parameters: compileCellToWasm.ParamsDefinition;
-    rid: 'ri.action.compile-cell-to-wasm';
+    parameters: registerFunctionBlockCell.ParamsDefinition;
+    rid: 'ri.action.register-function-block-cell';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'compile-cell-to-wasm';
+    unsanitizedApiName: 'register-function-block-cell';
 
-    signatures: compileCellToWasm.Signatures;
+    signatures: registerFunctionBlockCell.Signatures;
   };
-  apiName: 'compileCellToWasm';
+  apiName: 'registerFunctionBlockCell';
   type: 'action';
-  unsanitizedApiName: 'compile-cell-to-wasm';
+  unsanitizedApiName: 'register-function-block-cell';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const compileCellToWasm: compileCellToWasm = {
-  apiName: 'compileCellToWasm',
+export const registerFunctionBlockCell: registerFunctionBlockCell = {
+  apiName: 'registerFunctionBlockCell',
   type: 'action',
-  unsanitizedApiName: 'compile-cell-to-wasm',
+  unsanitizedApiName: 'register-function-block-cell',
   osdkMetadata: $osdkMetadata,
 };
