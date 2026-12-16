@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enableNixosModule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    dependsOnModules: {
-      displayName: 'DependsOnModules';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     displayName: {
       displayName: 'DisplayName';
@@ -50,11 +50,11 @@ export namespace enableNixosModule {
     isEnabled: {
       displayName: 'IsEnabled';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastEvaluatedTimestamp: {
-      displayName: 'LastEvaluatedTimestamp';
+    lastModifiedTimestamp: {
+      displayName: 'LastModifiedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -63,6 +63,24 @@ export namespace enableNixosModule {
       displayName: 'ModuleId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    modulePath: {
+      displayName: 'ModulePath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     serviceType: {
@@ -86,12 +104,12 @@ export namespace enableNixosModule {
   };
 
   /**
-   * Enable the NixOS module in the atama configuration and trigger a Nix evaluation.
+   * Enable or disable a NixOS runtime service module within the atama configuration.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly dependsOnModules?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly displayName: ActionParam.PrimitiveType<'string'>;
 
@@ -101,11 +119,17 @@ export namespace enableNixosModule {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastEvaluatedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastModifiedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly moduleId: ActionParam.PrimitiveType<'string'>;
+
+    readonly modulePath: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly serviceType: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace enableNixosModule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enable the NixOS module in the atama configuration and trigger a Nix evaluation.
+     * Enable or disable a NixOS runtime service module within the atama configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enableNixosModule.Params,
@@ -132,21 +156,24 @@ export namespace enableNixosModule {
 }
 
 /**
- * Enable the NixOS module in the atama configuration and trigger a Nix evaluation.
+ * Enable or disable a NixOS runtime service module within the atama configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [dependsOnModules]
  * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isEnabled
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} moduleId
+ * @param {ActionParam.PrimitiveType<"string">} modulePath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} serviceType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace enableNixosModule {
 export interface enableNixosModule extends ActionDefinition<enableNixosModule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enableNixosModule';
-    description: 'Enable the NixOS module in the atama configuration and trigger a Nix evaluation.';
+    description: 'Enable or disable a NixOS runtime service module within the atama configuration.';
     displayName: 'Enable NixOS Module';
     modifiedEntities: {
       NixosModule: {

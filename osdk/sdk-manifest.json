@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-ot-v1",
   "ontologyApiName": "cloudItonamiAppItonamiOpenOt",
-  "ontologySha256": "3c0d9408a7ada96959d957b71c0d2dba2f8c49c01af074e95dad17a933645cda",
-  "ontologyMetadataSha256": "9e010737af7c7cfd300583af8693dc95b7759a124471528772101725a64ee067",
-  "sdkTreeSha256": "014f4d71f0ea938896ecf946e3d51d8b0f2e6b4e3532be531dd7808f78151d14",
-  "fileCount": 19,
+  "ontologySha256": "61c2305cc7bb6a542505c89ddc3765ad672fdc999b6be941440e690a606d1899",
+  "ontologyMetadataSha256": "6c05387c92e895e62bdaa3538e2ea29a89182d9ab17fc171573a635ecb1da222",
+  "sdkTreeSha256": "ddf7a0f7ab5adb85e592fdb73ae86b2ebfd14f818e478809bb64530863fb7589",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,31 +12,35 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "31ab60613b6804c19feb1472bcdff71c094810138c40a08beb72d4265923a429"
+      "sha256": "02d4ac02caf67414435809d9f0c558c3dbff91846530b03fbe88c37792231f24"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "ae027c119ba1a47de7cf45d80dfea36dc03725650143609c0c86b18724d19881"
+      "sha256": "065220bef6e12b58ab0c47c3f66cefbdcf3293a121f35c3afb06459b7784d08d"
     },
     {
-      "path": "sdk/ontology/actions/approveCadSpec.ts",
-      "sha256": "8b3844582b4925891e61b580fc88857f2b2e152e8fca4bb6cb25f50bdac1db89"
+      "path": "sdk/ontology/actions/approveCadSpecification.ts",
+      "sha256": "350a4262b5764b1ca67e86d86cdc19dba8675599b521a2db69824f2bd08f56b2"
     },
     {
-      "path": "sdk/ontology/actions/compileCellToWasm.ts",
-      "sha256": "e4e0c850d9ee7833991cf8c85b21cdaea964e182b8cd3dfdf9bff9c144d23019"
+      "path": "sdk/ontology/actions/commissionMicrogridAsset.ts",
+      "sha256": "db6062ee24b14ab7593dffd24e1eb9b71c201f21fa5ed37d8110837d216eb06e"
     },
     {
-      "path": "sdk/ontology/actions/deployGraphToTopology.ts",
-      "sha256": "cdabcdce35594ea70ccb538ecc6d7f7e253c37ea556080c86d897c498e497f65"
+      "path": "sdk/ontology/actions/deployOrchestratorGraph.ts",
+      "sha256": "2be0bd2dcc12f0a062a667ed87ade3d9f6c72225695de5c909d66557ac7e2efa"
     },
     {
       "path": "sdk/ontology/actions/enableNixosModule.ts",
-      "sha256": "f1b68d2f45692ade11bbb83443c5a5e5f98595b2a7f79fdf23aad164695d0f84"
+      "sha256": "1451a763bc77b0342e69835ddc38bd0600e135820ee3df6b7dd644d5598405f6"
     },
     {
-      "path": "sdk/ontology/actions/runSecurityAudit.ts",
-      "sha256": "4937b394ae7917c26a9843838821adfb4a94b5b8d701e8788b1fa917cdb00431"
+      "path": "sdk/ontology/actions/registerFunctionBlockCell.ts",
+      "sha256": "8872ad30071772e985f5ff912b6cfbf1a22a5873599d3848d894e9b2798497d4"
+    },
+    {
+      "path": "sdk/ontology/actions/tuneControlLoopProfile.ts",
+      "sha256": "eebb852a0b69c0e750c95be20ef51f71172d50244247f7482faa357709c182b9"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "ae3d7a60b984315c2f1b81a6c37d43d977d55b1e346556c97009dd8135fd4e5d"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "f70378d47177d8b826c3745748ae9a507c3fcb6f8d21fcfe4b702328d2431fd6"
+      "sha256": "1d66dcd0aa7ebd3d7f139fd882a70e870c7c47b111fb1efa4a8e86b5c3de8714"
     },
     {
       "path": "sdk/ontology/objects/CadSpec.ts",
-      "sha256": "a78c236211564ddb939864713010bb3a2666dceb1389967854703da774f20a10"
+      "sha256": "ef27eb99ccd844b93d4eec3c57d29ca9498926459dae8dbf8fcdc65430a56ddd"
+    },
+    {
+      "path": "sdk/ontology/objects/ControlLoopProfile.ts",
+      "sha256": "120fd87460fadf33dc0bda66cd7d26f6ddb4e10d3b942a2cb50ec350b4fba02b"
     },
     {
       "path": "sdk/ontology/objects/FunctionBlockCell.ts",
-      "sha256": "07c558d0018fdd29117b8eaed44ca9c836f7ade65f330330d6df5298269ed8e1"
+      "sha256": "6fede990321b2a29838817bd046003c93712707628eb41a8a01079a6e1b75a05"
     },
     {
-      "path": "sdk/ontology/objects/MicrogridTopology.ts",
-      "sha256": "1d3a9677f4a8df02f1b520b5ffcab382d7c64d75f01413bfbeb90cd6017c80c0"
+      "path": "sdk/ontology/objects/MicrogridAsset.ts",
+      "sha256": "6e72dcc5b2b42ed8023711a927f1892665746bde3398b8c35ad7ed1a55c9bd9c"
     },
     {
       "path": "sdk/ontology/objects/NixosModule.ts",
-      "sha256": "120803962d579cc6e7e9493554c8ae768624665499d34c52a4e9694e1646b4d2"
+      "sha256": "efec1334ac1d4bb3700aebb069bc2da44df9079d204833d5da8200cd2e0f80f3"
     },
     {
       "path": "sdk/ontology/objects/OrchestratorGraph.ts",
-      "sha256": "3dfe6e691e8931399fb24353b7c46c79205e477cb6da636ff166aa135e1e84ff"
+      "sha256": "58421af5d9f3396a0438b65b2fef81628d5405903425635c6ae028f74412a23f"
     },
     {
-      "path": "sdk/ontology/objects/SecurityMapping.ts",
-      "sha256": "a17cbe28abf94ee664671311b0578b4b9e722019d89193f87225a66a43b2a028"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "5cd3ecc3a943b89abd4d3cce761282e3862e2e35b4ac18bf6bde12e4fa73e9a2"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "86a1dd8d9037aac58d288f801c9173bbd094e8eb8191861abed6d1f901317baf"
     },
     {
       "path": "sdk/ontology/queries.ts",

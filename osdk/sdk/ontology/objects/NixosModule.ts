@@ -17,36 +17,39 @@ import type {
 
 export namespace NixosModule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dependsOnModules'
     | 'displayName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isEnabled'
-    | 'lastEvaluatedTimestamp'
+    | 'lastModifiedTimestamp'
     | 'moduleId'
+    | 'modulePath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serviceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostedGraphs: OrchestratorGraph.ObjectSet;
+    readonly deployedGraphs: OrchestratorGraph.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DependsOnModules'
+     *   display name: 'CreatedAt'
      */
-    readonly dependsOnModules: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +83,33 @@ export namespace NixosModule {
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedTimestamp'
+     *   display name: 'LastModifiedTimestamp'
      */
-    readonly lastEvaluatedTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastModifiedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ModuleId'
      */
     readonly moduleId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ModulePath'
+     */
+    readonly modulePath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface NixosModule extends $ObjectTypeDefinition {
     strictProps: NixosModule.StrictProps;
     requiredProps: 'moduleId';
     apiName: 'NixosModule';
-    description: 'A NixOS module providing a specific service or integration for the atama edge node (e.g., OPC-UA bridge, Zenohd, Wasmtime sidecar).';
+    description: 'A NixOS module within the atama configuration that provisions a runtime service (e.g., zenohd, wasmtime-sidecar, opcua-fx-bridge, langgraph-service).';
     displayName: 'NixOS Module';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface NixosModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostedGraphs: $ObjectMetadata.Link<OrchestratorGraph, true>;
+      deployedGraphs: $ObjectMetadata.Link<OrchestratorGraph, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'moduleId';
@@ -161,15 +182,15 @@ export interface NixosModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DependsOnModules'
+       *   display name: 'CreatedAt'
        */
-      dependsOnModules: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +224,33 @@ export interface NixosModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedTimestamp'
+       *   display name: 'LastModifiedTimestamp'
        */
-      lastEvaluatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ModuleId'
        */
       moduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ModulePath'
+       */
+      modulePath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

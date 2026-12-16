@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MicrogridTopology } from './MicrogridTopology.js';
+import type { MicrogridAsset } from './MicrogridAsset.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +17,7 @@ import type {
 
 export namespace CadSpec {
   export type PropertyKeys =
-    | 'componentCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
@@ -25,22 +25,25 @@ export namespace CadSpec {
     | 'governanceStatus'
     | 'isApproved'
     | 'lastReviewedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revision'
     | 'specId'
-    | 'specVersion'
+    | 'specPath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly definedTopologies: MicrogridTopology.ObjectSet;
+    readonly coveredAssets: MicrogridAsset.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace CadSpec {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Revision'
+     */
+    readonly revision: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SpecId'
      */
     readonly specId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SpecVersion'
+     *   display name: 'SpecPath'
      */
-    readonly specVersion: $PropType['string'] | undefined;
+    readonly specPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CadSpec extends $ObjectTypeDefinition {
     strictProps: CadSpec.StrictProps;
     requiredProps: 'specId';
     apiName: 'CadSpec';
-    description: 'A CAD specification document defining physical or logical geometry for a microgrid component (e.g., giemon-atama, giemon-mimi, giemon-te).';
+    description: 'A CAD specification document (giemon-atama, giemon-mimi, giemon-te) defining physical layout and wiring for a microgrid or control panel.';
     displayName: 'CAD Specification';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface CadSpec extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      definedTopologies: $ObjectMetadata.Link<MicrogridTopology, true>;
+      coveredAssets: $ObjectMetadata.Link<MicrogridAsset, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'specId';
@@ -161,9 +182,9 @@ export interface CadSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentCount'
+       *   display name: 'CanonicalTargetId'
        */
-      componentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface CadSpec extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Revision'
+       */
+      revision: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SpecId'
        */
       specId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecVersion'
+       *   display name: 'SpecPath'
        */
-      specVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      specPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

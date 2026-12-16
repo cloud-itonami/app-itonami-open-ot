@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-open-ot under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objFunctionBlockCell = defineObject({
   apiName: "FunctionBlockCell",
   displayName: "Function Block Cell",
   pluralDisplayName: "Function Block Cells",
-  description: "A WASM-compiled control loop cell implementing one IEC 61499 function block (e.g., PID, MPPT, anti-islanding).",
+  description: "A WASM-compiled IEC 61499 function block cell (e.g., pid-limited, soc-kalman, mppt-perturb-observe) that runs as a Pregel node inside the orchestrator.",
   primaryKeyPropertyApiName: "cellId",
   titlePropertyApiName: "cellId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,18 @@ export const objFunctionBlockCell = defineObject({
     cellId: str(),
     displayName: str(),
     wasmTarget: str(),
-    runtimeTier: str(),
-    hasManifest: bool(),
+    manifestPath: str(),
+    sourcePath: str(),
+    isSafetyRated: bool(),
     lastBuildTimestamp: ts(),
-    mappingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    profileId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,73 +157,84 @@ export const objOrchestratorGraph = defineObject({
   apiName: "OrchestratorGraph",
   displayName: "Orchestrator Graph",
   pluralDisplayName: "Orchestrator Graphs",
-  description: "A LangGraph or Pregel orchestration graph that composes multiple function block cells into a control workflow.",
+  description: "A LangGraph or Pregel orchestration graph that wires multiple FunctionBlockCells into a control loop (e.g., microgrid_bess_langgraph, microgrid_islanding_blackstart_langgraph).",
   primaryKeyPropertyApiName: "graphId",
   titlePropertyApiName: "graphId",
   implementsInterfaces: interfaceMapping,
   properties: {
     graphId: str(),
     displayName: str(),
-    orchestrationEngine: str(),
+    orchestratorType: str(),
+    entryPoint: str(),
     superStepIntervalMs: int(),
     isActive: bool(),
     lastDeployedTimestamp: ts(),
     cellId: str(),
     moduleId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMicrogridTopology = defineObject({
-  apiName: "MicrogridTopology",
-  displayName: "Microgrid Topology",
-  pluralDisplayName: "Microgrid Topologys",
-  description: "A microgrid configuration defining distributed energy resources, loads, and grid-tie/islanding modes.",
-  primaryKeyPropertyApiName: "topologyId",
-  titlePropertyApiName: "topologyId",
+export const objMicrogridAsset = defineObject({
+  apiName: "MicrogridAsset",
+  displayName: "Microgrid Asset",
+  pluralDisplayName: "Microgrid Assets",
+  description: "A physical or logical asset within a microgrid controlled by open-ot orchestrator graphs (e.g., PV array, BESS, grid-tie inverter, load bank).",
+  primaryKeyPropertyApiName: "assetId",
+  titlePropertyApiName: "assetId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    topologyId: str(),
-    displayName: str(),
-    pvCapacityKw: dbl(),
-    bessCapacityKwh: dbl(),
+    assetId: str(),
+    assetType: str(),
+    ratedCapacityKw: dbl(),
+    ratedVoltageV: dbl(),
     isIslandingCapable: bool(),
-    gridTieVoltageKv: dbl(),
+    commissionedTimestamp: ts(),
+    operationalStatus: str(),
     graphId: str(),
     specId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objNixosModule = defineObject({
-  apiName: "NixosModule",
-  displayName: "NixOS Module",
-  pluralDisplayName: "NixOS Modules",
-  description: "A NixOS module providing a specific service or integration for the atama edge node (e.g., OPC-UA bridge, Zenohd, Wasmtime sidecar).",
-  primaryKeyPropertyApiName: "moduleId",
-  titlePropertyApiName: "moduleId",
+export const objControlLoopProfile = defineObject({
+  apiName: "ControlLoopProfile",
+  displayName: "Control Loop Profile",
+  pluralDisplayName: "Control Loop Profiles",
+  description: "A tuning and configuration profile that binds FunctionBlockCells to MicrogridAssets for a specific control objective (e.g., droop P-F, MPPT perturb-observe, anti-islanding ROCOF).",
+  primaryKeyPropertyApiName: "profileId",
+  titlePropertyApiName: "profileId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    moduleId: str(),
-    displayName: str(),
-    serviceType: str(),
-    isEnabled: bool(),
-    dependsOnModules: str(),
-    lastEvaluatedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    profileId: str(),
+    controlObjective: str(),
+    kp: dbl(),
+    ki: dbl(),
+    kd: dbl(),
+    sampleTimeMs: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -185,77 +244,152 @@ export const objCadSpec = defineObject({
   apiName: "CadSpec",
   displayName: "CAD Specification",
   pluralDisplayName: "CAD Specifications",
-  description: "A CAD specification document defining physical or logical geometry for a microgrid component (e.g., giemon-atama, giemon-mimi, giemon-te).",
+  description: "A CAD specification document (giemon-atama, giemon-mimi, giemon-te) defining physical layout and wiring for a microgrid or control panel.",
   primaryKeyPropertyApiName: "specId",
   titlePropertyApiName: "specId",
   implementsInterfaces: interfaceMapping,
   properties: {
     specId: str(),
     displayName: str(),
-    specVersion: str(),
+    specPath: str(),
+    revision: str(),
     isApproved: bool(),
-    componentCount: int(),
     lastReviewedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSecurityMapping = defineObject({
-  apiName: "SecurityMapping",
-  displayName: "Security Mapping",
-  pluralDisplayName: "Security Mappings",
-  description: "An IEC 62443-3-3 Security Level 2 mapping document linking control cells and orchestrator graphs to security requirements.",
-  primaryKeyPropertyApiName: "mappingId",
-  titlePropertyApiName: "mappingId",
+export const objNixosModule = defineObject({
+  apiName: "NixosModule",
+  displayName: "NixOS Module",
+  pluralDisplayName: "NixOS Modules",
+  description: "A NixOS module within the atama configuration that provisions a runtime service (e.g., zenohd, wasmtime-sidecar, opcua-fx-bridge, langgraph-service).",
+  primaryKeyPropertyApiName: "moduleId",
+  titlePropertyApiName: "moduleId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    mappingId: str(),
+    moduleId: str(),
     displayName: str(),
-    securityLevel: int(),
-    isCompliant: bool(),
-    coveredCellCount: int(),
-    lastAuditTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    modulePath: str(),
+    serviceType: str(),
+    isEnabled: bool(),
+    lastModifiedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCellComposedInGraph = defineLink({
-  apiName: "cellComposedInGraph",
+export const linkCellAssignedToGraph = defineLink({
+  apiName: "cellAssignedToGraph",
   one: {
     object: objFunctionBlockCell,
     metadata: {
-      apiName: "composedCells",
-      displayName: "composedCells",
-      pluralDisplayName: "composedCells",
+      apiName: "assignedCells",
+      displayName: "assignedCells",
+      pluralDisplayName: "assignedCells",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objOrchestratorGraph,
     metadata: {
-      apiName: "containingGraph",
-      displayName: "containingGraph",
-      pluralDisplayName: "containingGraph",
+      apiName: "assignedGraphs",
+      displayName: "assignedGraphs",
+      pluralDisplayName: "assignedGraphs",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "cellId",
 });
 
-export const linkGraphDeployedOnTopology = defineLink({
-  apiName: "graphDeployedOnTopology",
+export const linkGraphControlsAsset = defineLink({
+  apiName: "graphControlsAsset",
   one: {
     object: objOrchestratorGraph,
+    metadata: {
+      apiName: "controlledAssets",
+      displayName: "controlledAssets",
+      pluralDisplayName: "controlledAssets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMicrogridAsset,
+    metadata: {
+      apiName: "controllingGraphs",
+      displayName: "controllingGraphs",
+      pluralDisplayName: "controllingGraphs",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "graphId",
+});
+
+export const linkProfileTunesCell = defineLink({
+  apiName: "profileTunesCell",
+  one: {
+    object: objControlLoopProfile,
+    metadata: {
+      apiName: "tunedCells",
+      displayName: "tunedCells",
+      pluralDisplayName: "tunedCells",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFunctionBlockCell,
+    metadata: {
+      apiName: "tuningProfiles",
+      displayName: "tuningProfiles",
+      pluralDisplayName: "tuningProfiles",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "profileId",
+});
+
+export const linkSpecCoversAsset = defineLink({
+  apiName: "specCoversAsset",
+  one: {
+    object: objCadSpec,
+    metadata: {
+      apiName: "coveredAssets",
+      displayName: "coveredAssets",
+      pluralDisplayName: "coveredAssets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMicrogridAsset,
+    metadata: {
+      apiName: "coveringSpecs",
+      displayName: "coveringSpecs",
+      pluralDisplayName: "coveringSpecs",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "specId",
+});
+
+export const linkModuleDeploysGraph = defineLink({
+  apiName: "moduleDeploysGraph",
+  one: {
+    object: objNixosModule,
     metadata: {
       apiName: "deployedGraphs",
       displayName: "deployedGraphs",
@@ -264,97 +398,74 @@ export const linkGraphDeployedOnTopology = defineLink({
     },
   },
   toMany: {
-    object: objMicrogridTopology,
-    metadata: {
-      apiName: "targetTopology",
-      displayName: "targetTopology",
-      pluralDisplayName: "targetTopology",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "graphId",
-});
-
-export const linkModuleHostsGraph = defineLink({
-  apiName: "moduleHostsGraph",
-  one: {
-    object: objNixosModule,
-    metadata: {
-      apiName: "hostedGraphs",
-      displayName: "hostedGraphs",
-      pluralDisplayName: "hostedGraphs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objOrchestratorGraph,
     metadata: {
-      apiName: "hostingModule",
-      displayName: "hostingModule",
-      pluralDisplayName: "hostingModule",
+      apiName: "deployingModules",
+      displayName: "deployingModules",
+      pluralDisplayName: "deployingModules",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "moduleId",
 });
 
-export const linkSpecDefinesTopology = defineLink({
-  apiName: "specDefinesTopology",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "openOtWasmPlcToRepositoryAnchor",
   one: {
-    object: objCadSpec,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "definedTopologies",
-      displayName: "definedTopologies",
-      pluralDisplayName: "definedTopologies",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMicrogridTopology,
-    metadata: {
-      apiName: "definingSpec",
-      displayName: "definingSpec",
-      pluralDisplayName: "definingSpec",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "specId",
-});
-
-export const linkMappingCoversCell = defineLink({
-  apiName: "mappingCoversCell",
-  one: {
-    object: objSecurityMapping,
-    metadata: {
-      apiName: "coveredCells",
-      displayName: "coveredCells",
-      pluralDisplayName: "coveredCells",
+      apiName: "openOtWasmPlcGovernedRecords",
+      displayName: "openOtWasmPlcGovernedRecords",
+      pluralDisplayName: "openOtWasmPlcGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFunctionBlockCell,
     metadata: {
-      apiName: "coveringMapping",
-      displayName: "coveringMapping",
-      pluralDisplayName: "coveringMapping",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "mappingId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionCompileCellToWasm = defineCreateObjectAction({
+export const linkToCanonicalParent = defineLink({
+  apiName: "openOtWasmPlcToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "openOtWasmPlcDomainItems",
+      displayName: "openOtWasmPlcDomainItems",
+      pluralDisplayName: "openOtWasmPlcDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFunctionBlockCell,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterFunctionBlockCell = defineCreateObjectAction({
   objectType: objFunctionBlockCell,
-  apiName: "compile-cell-to-wasm",
-  displayName: "Compile Cell to WASM",
-  description: "Trigger a WASM compilation of the function block cell targeting wasm32-wasi and update the build timestamp.",
+  apiName: "register-function-block-cell",
+  displayName: "Register Function Block Cell",
+  description: "Register a new WASM-compiled function block cell into the ontology with its manifest, source path, and cycle time constraints.",
   status: "active",
   parameterConfiguration: {
     cellId: reqStr(),
     displayName: reqStr(),
     wasmTarget: reqStr(),
-    runtimeTier: reqStr(),
+    manifestPath: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,17 +474,74 @@ export const actionCompileCellToWasm = defineCreateObjectAction({
   },
 });
 
-export const actionDeployGraphToTopology = defineCreateObjectAction({
+export const actionDeployOrchestratorGraph = defineCreateObjectAction({
   objectType: objOrchestratorGraph,
-  apiName: "deploy-graph-to-topology",
-  displayName: "Deploy Graph to Topology",
-  description: "Deploy the orchestrator graph onto the specified microgrid topology and record the deployment timestamp.",
+  apiName: "deploy-orchestrator-graph",
+  displayName: "Deploy Orchestrator Graph",
+  description: "Deploy a LangGraph or Pregel orchestration graph, wiring its constituent cells and setting the super-step interval.",
   status: "active",
   parameterConfiguration: {
     graphId: reqStr(),
     displayName: reqStr(),
-    orchestrationEngine: reqStr(),
-    superStepIntervalMs: reqInt(),
+    orchestratorType: reqStr(),
+    entryPoint: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCommissionMicrogridAsset = defineCreateObjectAction({
+  objectType: objMicrogridAsset,
+  apiName: "commission-microgrid-asset",
+  displayName: "Commission Microgrid Asset",
+  description: "Commission a new microgrid asset with rated capacity, voltage, and islanding capability, setting operational status to online.",
+  status: "active",
+  parameterConfiguration: {
+    assetId: reqStr(),
+    assetType: reqStr(),
+    ratedCapacityKw: reqDbl(),
+    ratedVoltageV: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTuneControlLoopProfile = defineCreateObjectAction({
+  objectType: objControlLoopProfile,
+  apiName: "tune-control-loop-profile",
+  displayName: "Tune Control Loop Profile",
+  description: "Update PID gains, sample time, and validation digest for a control loop profile, enforcing egress posture checks.",
+  status: "active",
+  parameterConfiguration: {
+    profileId: reqStr(),
+    controlObjective: reqStr(),
+    kp: reqDbl(),
+    ki: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApproveCadSpecification = defineCreateObjectAction({
+  objectType: objCadSpec,
+  apiName: "approve-cad-specification",
+  displayName: "Approve CAD Specification",
+  description: "Mark a CAD specification as approved after review, recording the review timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    specId: reqStr(),
+    displayName: reqStr(),
+    specPath: reqStr(),
+    revision: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,51 +554,13 @@ export const actionEnableNixosModule = defineCreateObjectAction({
   objectType: objNixosModule,
   apiName: "enable-nixos-module",
   displayName: "Enable NixOS Module",
-  description: "Enable the NixOS module in the atama configuration and trigger a Nix evaluation.",
+  description: "Enable or disable a NixOS runtime service module within the atama configuration.",
   status: "active",
   parameterConfiguration: {
     moduleId: reqStr(),
     displayName: reqStr(),
+    modulePath: reqStr(),
     serviceType: reqStr(),
-    isEnabled: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionApproveCadSpec = defineCreateObjectAction({
-  objectType: objCadSpec,
-  apiName: "approve-cad-spec",
-  displayName: "Approve CAD Specification",
-  description: "Mark the CAD specification as approved after review and record the review timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    specId: reqStr(),
-    displayName: reqStr(),
-    specVersion: reqStr(),
-    isApproved: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunSecurityAudit = defineCreateObjectAction({
-  objectType: objSecurityMapping,
-  apiName: "run-security-audit",
-  displayName: "Run Security Audit",
-  description: "Execute an IEC 62443-3-3 SL2 security audit against the mapped cells and update compliance status.",
-  status: "active",
-  parameterConfiguration: {
-    mappingId: reqStr(),
-    displayName: reqStr(),
-    securityLevel: reqInt(),
-    isCompliant: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

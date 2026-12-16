@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OrchestratorGraph } from './OrchestratorGraph.js';
-import type { SecurityMapping } from './SecurityMapping.js';
+import type { ControlLoopProfile } from './ControlLoopProfile.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +20,38 @@ import type {
 
 export namespace FunctionBlockCell {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cellId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasManifest'
+    | 'isSafetyRated'
     | 'lastBuildTimestamp'
-    | 'mappingId'
-    | 'runtimeTier'
+    | 'manifestPath'
+    | 'ontologyVerificationState'
+    | 'profileId'
+    | 'repositoryAnchorId'
+    | 'sourcePath'
     | 'updatedAt'
     | 'validationDigest'
     | 'wasmTarget';
 
   export interface Links {
-    readonly composedCells: OrchestratorGraph.ObjectSet;
-    readonly coveringMapping: $SingleLinkAccessor<SecurityMapping>;
+    readonly assignedCells: OrchestratorGraph.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly tuningProfiles: $SingleLinkAccessor<ControlLoopProfile>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +91,9 @@ export namespace FunctionBlockCell {
     /**
      *   property status: active
      *
-     *   display name: 'HasManifest'
+     *   display name: 'IsSafetyRated'
      */
-    readonly hasManifest: $PropType['boolean'] | undefined;
+    readonly isSafetyRated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +103,33 @@ export namespace FunctionBlockCell {
     /**
      *   property status: active
      *
-     *   display name: 'MappingId'
+     *   display name: 'ManifestPath'
      */
-    readonly mappingId: $PropType['string'] | undefined;
+    readonly manifestPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimeTier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runtimeTier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProfileId'
+     */
+    readonly profileId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePath'
+     */
+    readonly sourcePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +178,7 @@ export interface FunctionBlockCell extends $ObjectTypeDefinition {
     strictProps: FunctionBlockCell.StrictProps;
     requiredProps: 'cellId';
     apiName: 'FunctionBlockCell';
-    description: 'A WASM-compiled control loop cell implementing one IEC 61499 function block (e.g., PID, MPPT, anti-islanding).';
+    description: 'A WASM-compiled IEC 61499 function block cell (e.g., pid-limited, soc-kalman, mppt-perturb-observe) that runs as a Pregel node inside the orchestrator.';
     displayName: 'Function Block Cell';
     icon: {
       type: 'blueprint';
@@ -155,19 +187,27 @@ export interface FunctionBlockCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      composedCells: $ObjectMetadata.Link<OrchestratorGraph, true>;
-      coveringMapping: $ObjectMetadata.Link<SecurityMapping, false>;
+      assignedCells: $ObjectMetadata.Link<OrchestratorGraph, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      tuningProfiles: $ObjectMetadata.Link<ControlLoopProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'cellId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,9 +247,9 @@ export interface FunctionBlockCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasManifest'
+       *   display name: 'IsSafetyRated'
        */
-      hasManifest: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSafetyRated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +259,33 @@ export interface FunctionBlockCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MappingId'
+       *   display name: 'ManifestPath'
        */
-      mappingId: $PropertyDef<'string', 'nullable', 'single'>;
+      manifestPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimeTier'
+       *   display name: 'OntologyVerificationState'
        */
-      runtimeTier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProfileId'
+       */
+      profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePath'
+       */
+      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

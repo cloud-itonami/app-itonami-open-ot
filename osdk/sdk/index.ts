@@ -1,9 +1,10 @@
 export {
-  approveCadSpec,
-  compileCellToWasm,
-  deployGraphToTopology,
+  approveCadSpecification,
+  commissionMicrogridAsset,
+  deployOrchestratorGraph,
   enableNixosModule,
-  runSecurityAudit,
+  registerFunctionBlockCell,
+  tuneControlLoopProfile,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -12,11 +13,13 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   CadSpec,
+  ControlLoopProfile,
   FunctionBlockCell,
-  MicrogridTopology,
+  RepositoryAnchor,
+  MicrogridAsset,
   NixosModule,
+  SekaiShushuDomain,
   OrchestratorGraph,
-  SecurityMapping,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
